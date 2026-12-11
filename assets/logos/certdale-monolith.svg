@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Certdale Verified Ledger Mark">
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <rect x="14" y="16" width="36" height="6.5" rx="1.5" fill="#FAF9F6"/>
+  <rect x="14" y="28.75" width="23" height="6.5" rx="1.5" fill="#FAF9F6"/>
+  <rect x="41" y="28.75" width="9" height="6.5" rx="1.5" fill="#86EFAC"/>
+  <rect x="14" y="41.5" width="36" height="6.5" rx="1.5" fill="#FAF9F6"/>
+</svg>

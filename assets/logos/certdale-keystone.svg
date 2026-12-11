@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Certdale Keystone C Mark">
+  <rect x="1" y="1" width="62" height="62" rx="12" fill="#0F3D2E" stroke="#235E4A" stroke-width="2"/>
+  <path d="M 42.6 21.4 A 15 15 0 1 0 42.6 42.6" fill="none" stroke="#FAF9F6" stroke-width="7.2" stroke-linecap="butt"/>
+  <polygon points="40.5,27 50,24.8 50,39.2 40.5,37" fill="#86EFAC"/>
+</svg>
