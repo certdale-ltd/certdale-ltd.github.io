@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forensic Legacy Database Migration & Audit Archives | Certdale</title>
+  <meta name="description" content="Move off legacy databases without migrating 20 years of silent errors. Primary-source reconciliation into read-only HMRC audit archives or bespoke client-owned systems under UK & EU sovereignty.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='1' y='1' width='62' height='62' rx='12' fill='%230F172A' stroke='%23334155' stroke-width='2'/%3E%3Crect x='14' y='16' width='36' height='6.5' rx='1.5' fill='%23FAF9F6'/%3E%3Crect x='14' y='28.75' width='23' height='6.5' rx='1.5' fill='%23FAF9F6'/%3E%3Crect x='41' y='28.75' width='9' height='6.5' rx='1.5' fill='%2386EFAC'/%3E%3Crect x='14' y='41.5' width='36' height='6.5' rx='1.5' fill='%23FAF9F6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-mark" href="index.html" aria-current="page" data-active="true">
+      <span class="sr-only">Certdale</span>
+      <span class="wordmark" aria-hidden="true">
+        <span class="wordmark-c">C</span><svg class="wordmark-e" viewBox="0 0 18 16" focusable="false"><rect x="0" y="0" width="18" height="3.2" rx="0.6" fill="currentColor"></rect><rect x="0" y="6.4" width="11" height="3.2" rx="0.6" fill="currentColor"></rect><rect x="13" y="6.4" width="5" height="3.2" rx="0.6" class="wordmark-lock"></rect><rect x="0" y="12.8" width="18" height="3.2" rx="0.6" fill="currentColor"></rect></svg><span class="wordmark-tail">RTDALE</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li class="nav-item">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="solutions-menu" data-dropdown-toggle >
+            Solutions
+            <span aria-hidden="true">&#9662;</span>
+          </button>
+          <div id="solutions-menu" class="dropdown-menu" data-dropdown-menu>
+            <a class="dropdown-link" href="solutions/publishing-royalties.html">
+              <strong>Publishing &amp; IP Royalties</strong>
+              <span>Bradbury Phillips .bak, FileMaker, RS2 &amp; Alliant tie-outs</span>
+            </a>
+            <a class="dropdown-link" href="solutions/audit-archives.html">
+              <strong>Forensic Audit Archives</strong>
+              <span>Opera 3 VFP, Exchequer &amp; Sage 300 CRE history</span>
+            </a>
+            <a class="dropdown-link" href="solutions/charities-giftaid.html">
+              <strong>Charities &amp; Gift Aid Recovery</strong>
+              <span>4-year unclaimed Gift Aid &amp; RE7 / Access archives</span>
+            </a>
+            <a class="dropdown-link" href="solutions/legacy-database-rescue.html">
+              <strong>Legacy Database &amp; CE v3.3 Rescue</strong>
+              <span>Windows Server 2016 EOL, Access &amp; Visual FoxPro</span>
+            </a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="how-it-works.html" >How It Works</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="security-sovereignty.html" >Security &amp; Sovereignty</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="partners.html" >For Partners</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="pricing.html" >Pricing</a>
+        </li>
+      </ul>
+      <a class="btn btn--primary btn--sm nav-cta" href="index.html#diagnostic">Book a 5-Day Diagnostic</a>
+    </nav>
+
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" data-mobile-toggle>
+      Menu
+    </button>
+  </div>
+
+  <div id="mobile-nav" class="mobile-drawer" data-mobile-drawer>
+    <div class="container mobile-drawer-group">
+      <a href="index.html" aria-current="page" data-active="true">Home</a>
+      <span style="font-size:0.78rem;font-family:var(--font-mono);color:var(--ink-muted);padding:0.4rem 0.5rem 0;">SOLUTIONS</span>
+      <div class="mobile-sublinks">
+        <a href="solutions/publishing-royalties.html">Publishing &amp; IP Royalties</a>
+        <a href="solutions/audit-archives.html">Forensic Audit Archives</a>
+        <a href="solutions/charities-giftaid.html">Charities &amp; Gift Aid Recovery</a>
+        <a href="solutions/legacy-database-rescue.html">Legacy Database &amp; CE v3.3 Rescue</a>
+      </div>
+      <a href="how-it-works.html" >How It Works</a>
+      <a href="security-sovereignty.html" >Security &amp; Sovereignty</a>
+      <a href="partners.html" >For Partners</a>
+      <a href="pricing.html" >Pricing</a>
+      <a href="sample-report.html" >Anonymized Sample Report</a>
+      <a class="btn btn--primary" style="margin-top:0.65rem;" href="index.html#diagnostic">Book a 5-Day Diagnostic</a>
+    </div>
+  </div>
+</header>
+
+  <main id="main-content">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">UK &amp; EU DATA SOVEREIGNTY &middot; ZERO VENDOR LOCK-IN</span>
+      <h1>Move off legacy databases without migrating 20 years of silent errors.</h1>
+      <p class="lead">
+        We reconcile Access, Visual FoxPro, FileMaker, or legacy ERP records against primary PDFs, bank advices, and Xero/Sage ledgers (<code>0</code> mismatches)&mdash;delivering a <strong>read-only HMRC audit archive</strong> or <strong>client-owned system</strong> (<code>£0/mo</code> local, <code>£99&ndash;£399/mo</code> Sovereign Vault, or free 10-seat <code>monday.com Pro Nonprofit</code>).
+      </p>
+      <p>
+        Processed exclusively on <strong>UK-Locked Zero-Retention servers</strong> or <strong>100% Zero-US / Zero-China EU hardware</strong>. Never trains models.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#diagnostic">Book 5-Day Diagnostic (Fixed £2,000)</a>
+        <a class="btn btn--secondary" href="demos.html">Try Live Interactive Demos</a>
+        <a class="btn btn--secondary" href="sample-report.html">View Audit Sample</a>
+      </div>
+
+      <div class="hero-meta-strip">
+        <span><strong class="mono">65% &rarr; 0%</strong> pilot fault elimination</span>
+        <span><strong class="mono">0 / 14</strong> rivals reconcile primary docs</span>
+        <span><strong class="mono">100%</strong> credited within 30 days</span>
+      </div>
+    </div>
+
+    <aside class="inspector-panel" aria-label="Interactive Forensic Reconciliation Diff Inspector">
+      <div class="inspector-header">
+        <span>VAMF RECONCILIATION DIFF INSPECTOR</span>
+        <span class="inspector-status">&#9679; LIVE VERIFICATION SAMPLE</span>
+      </div>
+
+      <div class="inspector-tabs" role="tablist" aria-label="Vertical sample records">
+        <button type="button" class="inspector-tab is-active" role="tab" aria-selected="true" data-diff-tab="publishing">Publishing Royalties</button>
+        <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-diff-tab="opera3">Opera 3 VFP</button>
+        <button type="button" class="inspector-tab" role="tab" aria-selected="false" data-diff-tab="charity">Charity Gift Aid</button>
+      </div>
+
+      <div class="inspector-body" data-diff-rows>
+        <div class="diff-row">
+          <div class="diff-row-top">
+            <span class="diff-record-id">CONTRACT #4018 &middot; UK Hardcover Subsidiary Split</span>
+            <span class="badge badge--red">Policy Rate Conflict</span>
+          </div>
+          <div class="diff-lines">
+            <div class="diff-old">- Legacy DB: Default 10.00% flat &middot; Marked 'Outstanding'</div>
+            <div class="diff-new">+ Verified: Tiered 12.5% above 5,000 copies &middot; £1,420.50 unpaid</div>
+            <div class="diff-proof">Proof: Tier 1 Signed Contract PDF (p.4 cl.7b) + Bank Advice #8841</div>
+          </div>
+        </div>
+
+        <div class="diff-row">
+          <div class="diff-row-top">
+            <span class="diff-record-id">LEDGER #1104 &middot; Twin Advance Entry</span>
+            <span class="badge badge--amber">2x Double-Count Caught</span>
+          </div>
+          <div class="diff-lines">
+            <div class="diff-old">- Legacy DB: Advance £6,000.00 posted twice on twin IDs</div>
+            <div class="diff-new">+ Verified: Single £6,000.00 tranche &middot; Recoupment fixed</div>
+            <div class="diff-proof">Proof: Tier 2 Xero Ledger + Bank Ref ADV-2019-09</div>
+          </div>
+        </div>
+
+        <div class="diff-row">
+          <div class="diff-row-top">
+            <span class="diff-record-id">ROYALTY #7721 &middot; Withholding Tax Credit</span>
+            <span class="badge badge--green">Cash Recovered</span>
+          </div>
+          <div class="diff-lines">
+            <div class="diff-old">- Legacy DB: Receipt posted net of 15% foreign WHT</div>
+            <div class="diff-new">+ Verified: £842.10 treaty reclaim schedule for accountant</div>
+            <div class="diff-proof">Proof: Tier 1 Licensee Statement + Treaty Relief Form</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="inspector-footer">
+        <span data-diff-manifest>MANIFEST: BPRights_20yr_Snapshot.bak &middot; SHA-256 verified &middot; 0/1,888 mismatches</span>
+        <a href="sample-report.html">Full Sample &rarr;</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--compact section--subtle">
+  <div class="container">
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <div class="kpi-value">65% &rarr; 0%</div>
+        <div class="kpi-label">Fault Elimination</div>
+        <p><span class="mono">524/802</span> blind pilot rows failed; dual-agent audit hit <span class="mono">0</span> mismatches across <span class="mono">1,888+</span> live ops.</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">25,038</div>
+        <div class="kpi-label">Guarded Writes (<span class="mono">0</span> Bypasses)</div>
+        <p>Every mutation clears fail-closed state checks, hold ledgers, and <code>.FROZEN.md5</code> manifests.</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">0 / 14</div>
+        <div class="kpi-label">Rivals Check Primary Docs</div>
+        <p>Audited rivals compare new DB to old DB&mdash;never against PDFs, bank advices, or ledgers.</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">4-Yr Cash</div>
+        <div class="kpi-label">Self-Funding Wedge</div>
+        <p>Surfaces unbilled royalties, twin deductions, unclaimed Gift Aid, and <span class="mono">20%</span> VAT over-codings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">WHY STANDARD MIGRATIONS FAIL</span>
+      <h2>Copying dirty history into clean software creates expensive chaos.</h2>
+      <p>Standard migration vendors lift and shift decades of hidden defaults, duplicate cards, and formula errors untouched.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card card--danger">
+        <h3>Standard Migration: Old DB &rarr; New DB</h3>
+        <p>Maps tables directly without testing whether legacy numbers were ever accurate.</p>
+        <ul class="clean-list">
+          <li>Copies dummy defaults (<code>"Outstanding"</code>, <code>1900-01-01</code>, flat tax codes).</li>
+          <li>Migrates twin customer, donor, or contract cards side by side.</li>
+          <li>Re-imports <span class="mono">2&times;</span> double-counted advances, invoices, and grants.</li>
+          <li>Leaves <span class="mono">~20%</span> OCR rate misreads hidden in live tables.</li>
+        </ul>
+      </article>
+
+      <article class="card card--verified">
+        <h3>Our Method: Primary-Source Forensic Verification</h3>
+        <p>Treats your legacy DB strictly as a <em>pointer</em>, verifying every figure pre-write.</p>
+        <ul class="clean-list">
+          <li><strong>Tier 1 Proof:</strong> Signed contracts, deeds, grant letters &amp; page images.</li>
+          <li><strong>Tier 2 Ledger:</strong> Bank advices, Stripe/JustGiving payouts &amp; Xero/Sage ledgers.</li>
+          <li><strong>Tier 3 Correspondence:</strong> Variations, rate addenda &amp; audit rulings.</li>
+          <li>Verified by an <strong>independent second model family</strong> at <span class="mono">0</span> defects pre-handover.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">TWO FIXED-FEE PRODUCT LINES</span>
+      <h2>Freeze history for HMRC, or own a tailored system outright.</h2>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <span class="badge badge--amber">Product Line A &middot; Compliance &amp; Exit</span>
+        <h3 style="margin-top:0.75rem;">Forensic Read-Only Audit Archives</h3>
+        <div class="card-price">From £6,000 fixed</div>
+        <p>Retain 6+ years of searchable ledgers, Trial Balances, VAT Boxes <span class="mono">1&ndash;9</span> &amp; linked PDFs without costly read-only licences or ageing servers.</p>
+        <ul class="clean-list">
+          <li><strong>Pegasus Opera 3 VFP:</strong> Engine-free <code>.dbf</code> extraction ahead of <span class="mono">30 Jun 2027</span> sustaining maintenance.</li>
+          <li><strong>Sage 300 CRE &rarr; Intacct:</strong> Reconciles years <span class="mono">3&ndash;7+</span> dropped by standard 2-year moves.</li>
+          <li><strong>RS2 / Alliant &amp; Charity CRMs:</strong> Archives stranded royalty, grant &amp; Raiser's Edge 7 history.</li>
+        </ul>
+        <div class="card-actions" style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a class="btn btn--secondary" href="solutions/audit-archives.html">Explore Archives &rarr;</a>
+          <a class="btn btn--secondary" href="demos.html">Try Archive Demo</a>
+        </div>
+      </article>
+
+      <article class="card card--highlight">
+        <span class="badge badge--green">Product Line B &middot; Zero Per-Seat Tax</span>
+        <h3 style="margin-top:0.75rem;">Bespoke Client-Owned Systems</h3>
+        <div class="card-price">From £12,000 fixed</div>
+        <p>Replace Access, FileMaker, Visual FoxPro, or Bradbury Phillips apps with clean modern software compiled from verified business rules.</p>
+        <ul class="clean-list">
+          <li><strong>Flexible Hosting:</strong> Local (<code>£0/mo</code>), Sovereign EU Vault (<code>£99&ndash;£399/mo</code>), or free 10-seat <code>monday.com Pro Nonprofit</code>.</li>
+          <li><strong>Zero Seat Tax:</strong> Add 5 or 150 staff with zero vendor renewal hikes.</li>
+          <li><strong>Full IP &amp; Schema Handover:</strong> Portable PostgreSQL/SQLite + Docker bundle you own outright.</li>
+        </ul>
+        <div class="card-actions" style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+          <a class="btn btn--primary" href="solutions/legacy-database-rescue.html">Explore Bespoke Builds &rarr;</a>
+          <a class="btn btn--secondary" href="demos.html">Try Workbench Demo</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-4" style="margin-top:1.75rem;">
+      <a class="card" style="text-decoration:none;padding:1.25rem;" href="solutions/audit-archives.html">
+        <span class="badge badge--amber">Wave 1 &middot; 30 Jun 2027</span>
+        <h3 style="margin-top:0.65rem;font-size:1rem;">Opera 3 VFP &amp; ERP Archives</h3>
+        <p style="font-size:0.86rem;margin-bottom:0;">Engine-free 6-yr HMRC &amp; GAAP archives (2 runs + Verification Report + No-Hostage exit).</p>
+      </a>
+      <a class="card" style="text-decoration:none;padding:1.25rem;" href="solutions/publishing-royalties.html">
+        <span class="badge badge--green">Royalty &amp; M&amp;A Audits</span>
+        <h3 style="margin-top:0.65rem;font-size:1rem;">Publishing &amp; IP Royalties</h3>
+        <p style="font-size:0.86rem;margin-bottom:0;">Bradbury Phillips <code>.bak</code>, FileMaker, RS2 &amp; Alliant tie-outs, plus M&amp;A due diligence.</p>
+      </a>
+      <a class="card" style="text-decoration:none;padding:1.25rem;" href="solutions/charities-giftaid.html">
+        <span class="badge badge--green">Self-Funding &middot; 10 Free Seats</span>
+        <h3 style="margin-top:0.65rem;font-size:1rem;">Charities &amp; Gift Aid</h3>
+        <p style="font-size:0.86rem;margin-bottom:0;">4-year Gift Aid recovery, RE7 archives &amp; free <code>monday.com</code> Nonprofit hub.</p>
+      </a>
+      <a class="card" style="text-decoration:none;padding:1.25rem;" href="solutions/legacy-database-rescue.html">
+        <span class="badge badge--amber">CE v3.3 &middot; 12 Jan 2027</span>
+        <h3 style="margin-top:0.65rem;font-size:1rem;">WS2016 &amp; CE v3.3 Rescue</h3>
+        <p style="font-size:0.86rem;margin-bottom:0;">Replace Access &amp; FoxPro bottlenecks blocking Cyber Essentials &amp; £25k AIG cover.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">DATA SOVEREIGNTY WITHOUT MARKETING SPIN</span>
+      <h2>Two explicit processing tiers. Zero hidden sub-processors.</h2>
+      <p>Pick your exact legal boundary upfront inside your DPA.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Control</th>
+            <th>Standard Tier: UK-Locked ZDR <em>(Default)</em></th>
+            <th class="col-ours">Sovereign Tier: Zero-US / Zero-China <em>(+25%)</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Compute &amp; Storage</strong></td>
+            <td>Single-tenant UK sandbox + AWS Bedrock <code>eu-west-2</code> (London).</td>
+            <td class="col-ours"><strong>100% EU/UK-owned hardware</strong> (OVHcloud UK/FR, Scaleway, or dedicated UK box).</td>
+          </tr>
+          <tr>
+            <td><strong>Legal Reach</strong></td>
+            <td>UK physical residency; US-parented cloud (disclosed).</td>
+            <td class="col-ours"><strong>Immune to US CLOUD Act &amp; Chinese laws.</strong> Zero US/China sub-processors.</td>
+          </tr>
+          <tr>
+            <td><strong>Models &amp; Retention</strong></td>
+            <td>API <code>retention = none</code>; zero storage; zero model training.</td>
+            <td class="col-ours">Offline open-weights (Mistral / Ergo / Gemma) with internet blocked.</td>
+          </tr>
+          <tr>
+            <td><strong>PII &amp; Deletion</strong></td>
+            <td>Rule 12 PII mask + sandbox wipe + Signed UK GDPR Certificate.</td>
+            <td class="col-ours">Zero external egress + node wipe + Signed UK GDPR Certificate.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top:1.75rem;align-items:center;">
+      <div>
+        <h3>Every job ends with cryptographic erasure proof.</h3>
+        <p>Post-acceptance, ephemeral sandboxes, staging tables &amp; caches are destroyed&mdash;leaving a Signed UK GDPR Certificate of Data Destruction tied to your manifest hash.</p>
+        <div class="btn-row" style="margin-top:1rem;">
+          <a class="btn btn--secondary" href="security-sovereignty.html">Enterprise &amp; Trustee Trust Sheet &rarr;</a>
+        </div>
+      </div>
+
+      <div class="cert-box" aria-label="Specimen Certificate of Data Destruction">
+        <div class="cert-header">
+          <span>SPECIMEN: CERTIFICATE OF DATA DESTRUCTION</span>
+          <span>UK GDPR ART. 28</span>
+        </div>
+        <div class="cert-grid">
+          <div class="cert-row">
+            <span>ENGAGEMENT REF</span>
+            <strong>VAMF-2027-SAMPLE-01</strong>
+          </div>
+          <div class="cert-row">
+            <span>PROCESSING TIER</span>
+            <strong>SOVEREIGN_EU_AIRGAPPED</strong>
+          </div>
+          <div class="cert-row">
+            <span>HANDOVER MANIFEST (.FROZEN.md5)</span>
+            <strong>e4b9c21d8f3a701e99b5...8a2c</strong>
+          </div>
+          <div class="cert-row">
+            <span>SANDBOX WIPE TIMESTAMP</span>
+            <strong>2027-02-14T17:42:09Z (VERIFIED)</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--subtle">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2>Zero manual CSV cleanup. Review one crisp exception queue.</h2>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">DAY 1</span>
+        <h3>Encrypted Read-Only Snapshot</h3>
+        <p>Post NDA/DPA, upload a read-only backup, PDFs &amp; Xero/Sage export to your EU SFTPGo vault. Zero live disruption.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">DAYS 2&ndash;4</span>
+        <h3>Dual-Agent Verification</h3>
+        <p>Parallel builders reconcile balances to primary proofs while an independent cross-model auditor checks zero defects.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">DAY 5</span>
+        <h3>1-Line Exception Queue</h3>
+        <p>Approve only the <span class="mono">~2&ndash;5%</span> genuine policy ambiguities alongside your Cash &amp; Compliance Recovery Ledger.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">HANDOVER</span>
+        <h3>Zero-Mismatch Build &amp; Wipe</h3>
+        <p>Receive your Docker archive or bespoke app at <span class="mono">0</span> mismatches, followed by sandbox destruction + Deletion Cert.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn--secondary" href="how-it-works.html">Inspect 7-Stage VAMF Architecture &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">COMPETITIVE COMPARISON</span>
+      <h2>Why agencies, vertical SaaS &amp; basic migrators fall short.</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Agencies</th>
+            <th>Vertical SaaS</th>
+            <th>Basic Migrators</th>
+            <th class="col-ours">Certdale (VAMF)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Reconciles PDFs, Bank &amp; Ledgers</strong></td>
+            <td>Rare / Manual</td>
+            <td>No</td>
+            <td>No (<span class="mono">0/14</span> rivals)</td>
+            <td class="col-ours"><strong>Yes (<span class="mono">0</span> Mismatches)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Surfaces Cash &amp; Tax Recoveries</strong></td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+            <td class="col-ours"><strong>Yes (Self-Funding)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Client-Owned Code &amp; <span class="mono">£0/mo</span> Local</strong></td>
+            <td>Rare (<span class="mono">£100k+</span>)</td>
+            <td>Never (Seat Tax)</td>
+            <td>Rarely</td>
+            <td class="col-ours"><strong>Always Included</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Zero-US / Zero-China Sovereign</strong></td>
+            <td>No</td>
+            <td>No</td>
+            <td>No</td>
+            <td class="col-ours"><strong>Yes (OVHcloud / Scaleway)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Delivery Timeline</strong></td>
+            <td>6&ndash;18 mos</td>
+            <td>3&ndash;9 mos</td>
+            <td>4&ndash;12 wks</td>
+            <td class="col-ours"><strong>5-Day Audit &middot; 4&ndash;8 Wks</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="diagnostic" class="section section--surface">
+  <div class="container">
+    <div class="grid-2" style="align-items:start;">
+      <div>
+        <span class="eyebrow">LOW-RISK PHASE 0 DIAGNOSTIC</span>
+        <h2>Verify hidden ledger errors before spending £20,000+ replacing a database.</h2>
+        <p class="lead">
+          Fixed-fee <strong>5-Day Read-Only Phase 0 Diagnostic (<code>£1,500&ndash;£3,500</code>, typical SME <code>£2,000</code>)</strong>.
+        </p>
+        <ul class="clean-list">
+          <li><strong>Zero Blind Commitment:</strong> See fault rates, schema gaps &amp; recoverable cash before committing.</li>
+          <li><strong>100% Credited:</strong> Credited in full within 30 days (up to 6 mos for UK charity boards).</li>
+          <li><strong>Zero Tracking:</strong> Runs locally in your browser&mdash;zero cookies, pixels, or third-party form handlers.</li>
+        </ul>
+      </div>
+
+      <form id="diagnostic-form" class="form-card" data-contact-email="hello@certdale.com" novalidate>
+        <h3 style="margin-bottom:1rem;">Scope Your 5-Day Forensic Diagnostic</h3>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="orgName">Company or Charity Name *</label>
+            <input type="text" id="orgName" name="orgName" placeholder="e.g. Northgate Literary Agency" required>
+          </div>
+          <div class="field">
+            <label for="workEmail">Work Email *</label>
+            <input type="email" id="workEmail" name="workEmail" placeholder="fd@organization.co.uk" required>
+          </div>
+          <div class="field">
+            <label for="sector">Organization Role &amp; Sector *</label>
+            <input type="text" id="sector" name="sector" placeholder="e.g. Finance Director, Engineering" required>
+          </div>
+          <div class="field">
+            <label for="legacyStack">Legacy System / Database *</label>
+            <select id="legacyStack" name="legacyStack" required>
+              <option value="">Select legacy stack...</option>
+              <option value="Pegasus Opera 3 VFP / SQL">Pegasus Opera 3 VFP / SQL</option>
+              <option value="Bradbury Phillips (BPRights)">Bradbury Phillips (BPRights)</option>
+              <option value="Sage 300 CRE / Sage 500">Sage 300 CRE / Sage 500</option>
+              <option value="Exchequer (SQL / Pervasive)">Exchequer (SQL / Pervasive)</option>
+              <option value="Microsoft Access">Microsoft Access</option>
+              <option value="Claris FileMaker">Claris FileMaker</option>
+              <option value="Visual FoxPro (Custom)">Visual FoxPro (Custom)</option>
+              <option value="Raiser's Edge 7 / thankQ / BBGM">Raiser's Edge 7 / thankQ / BBGM</option>
+              <option value="BiblioSuite / RS2 / Alliant / Other">BiblioSuite / RS2 / Alliant / Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="primaryGoal">Primary Goal *</label>
+            <select id="primaryGoal" name="primaryGoal" required>
+              <option value="">Select goal...</option>
+              <option value="5-Day Phase 0 Forensic Diagnostic">5-Day Phase 0 Forensic Diagnostic</option>
+              <option value="6-Yr Read-Only HMRC Audit Archive">6-Yr Read-Only HMRC Audit Archive</option>
+              <option value="Full Bespoke System Replacement">Full Bespoke System Replacement</option>
+              <option value="Partner / White-Label Inquiry">Partner / White-Label Inquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sovereigntyTier">Data Sovereignty Preference *</label>
+            <select id="sovereigntyTier" name="sovereigntyTier" required>
+              <option value="">Select tier...</option>
+              <option value="Standard Tier: UK-Locked Zero-Retention (AWS Bedrock London)">Standard: UK-Locked ZDR (AWS Bedrock London)</option>
+              <option value="Sovereign Tier: Zero-US / Zero-China Air-Gapped (+25%)">Sovereign: Zero-US / Zero-China Air-Gapped (+25%)</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="contextNotes">Approximate Database Size &amp; Deadline (Optional)</label>
+            <textarea id="contextNotes" name="contextNotes" rows="3" placeholder="e.g. 8 years of Opera 3 VFP history ahead of 30 Jun 2027"></textarea>
+          </div>
+        </div>
+
+        <div class="security-notice">
+          <strong>Security Notice:</strong> Do not attach backups, contracts, or personal data here. Single-tenant EU upload vaults open strictly after Mutual NDA and UK GDPR Art. 28 DPA execution.
+        </div>
+
+        <div id="diagnostic-error" class="form-error" hidden></div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn--primary">Generate Scoping Brief</button>
+          <span class="mono" style="font-size:0.8rem;color:var(--ink-muted);">Or email <a href="mailto:hello@certdale.com">hello@certdale.com</a></span>
+        </div>
+
+        <div id="diagnostic-output" class="form-output" hidden>
+          <strong style="color:var(--brand-green);">Scoping Brief ready (stored locally only):</strong>
+          <pre id="diagnostic-summary-text"></pre>
+          <div class="btn-row" style="margin-top:0.75rem;">
+            <a id="mailto-brief-link" class="btn btn--primary btn--sm" href="mailto:hello@certdale.com">Open in Email Client</a>
+            <button type="button" id="copy-brief-btn" class="btn btn--secondary btn--sm">Copy Brief</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+  </main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3 style="margin-bottom:0.85rem;">
+          <span class="sr-only">Certdale</span>
+          <span class="wordmark wordmark--inverse" aria-hidden="true">
+            <span class="wordmark-c">C</span><svg class="wordmark-e" viewBox="0 0 18 16" focusable="false"><rect x="0" y="0" width="18" height="3.2" rx="0.6" fill="currentColor"></rect><rect x="0" y="6.4" width="11" height="3.2" rx="0.6" fill="currentColor"></rect><rect x="13" y="6.4" width="5" height="3.2" rx="0.6" class="wordmark-lock"></rect><rect x="0" y="12.8" width="18" height="3.2" rx="0.6" fill="currentColor"></rect></svg><span class="wordmark-tail">RTDALE</span>
+          </span>
+        </h3>
+        <p>Forensic Legacy Database Migration & Audit Archives. Primary-source forensic reconciliation into read-only HMRC audit archives or bespoke systems you own outright.</p>
+        <p class="mono" style="font-size:0.78rem;color:#94A3B8;margin-bottom:0;">
+          Certdale Limited<br>
+          UK Ltd Incorporation Pending<br>
+          UK ICO Registration Pending
+        </p>
+      </div>
+
+      <div>
+        <h4>Vertical Solutions</h4>
+        <ul class="footer-links">
+          <li><a href="solutions/publishing-royalties.html">Publishing &amp; IP Royalties</a></li>
+          <li><a href="solutions/audit-archives.html">Opera 3, Exchequer &amp; Sage 300 CRE Archives</a></li>
+          <li><a href="solutions/charities-giftaid.html">Charities &amp; 4-Yr Gift Aid Recovery</a></li>
+          <li><a href="solutions/legacy-database-rescue.html">WS2016 EOL &amp; Cyber Essentials v3.3</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Trust &amp; Methodology</h4>
+        <ul class="footer-links">
+          <li><a href="demos.html">Interactive Live Demos</a></li>
+          <li><a href="how-it-works.html">How VAMF Verification Works</a></li>
+          <li><a href="security-sovereignty.html">UK-Locked ZDR vs Zero-US Sovereign</a></li>
+          <li><a href="sample-report.html">Anonymized Sample Audit Report</a></li>
+          <li><a href="pricing.html">Fixed-Fee Pricing &amp; ROI</a></li>
+          <li><a href="partners.html">Partner Zero-Conflict Pledge</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Diagnostic Desk</h4>
+        <ul class="footer-links">
+          <li><a href="index.html#diagnostic">Book 5-Day Phase 0 Diagnostic</a></li>
+          <li><a href="mailto:hello@certdale.com">hello@certdale.com</a></li>
+          <li class="mono" style="font-size:0.8rem;color:#94A3B8;">certdale.com</li>
+          <li style="font-size:0.82rem;color:#94A3B8;">United Kingdom &middot; Serving UK, US, Canada, Switzerland &amp; EU</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Certdale Limited. All rights reserved.</span>
+      <span>Hosted on 100% European-owned sovereign infrastructure &middot; 0 cookies &middot; 0 third-party scripts &middot; 0 external trackers.</span>
+    </div>
+  </div>
+</footer>
+
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
